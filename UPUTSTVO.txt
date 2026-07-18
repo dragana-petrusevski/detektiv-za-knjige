@@ -1,0 +1,56 @@
+═══════════════════════════════════════════════════════
+  DETEKTIVSKA AGENCIJA — POSTAVLJANJE NA NETLIFY
+═══════════════════════════════════════════════════════
+
+Šta je u ovom folderu:
+  index.html                          → sama igra
+  netlify/functions/generate-case.js  → "posrednik" koji bezbedno
+                                        čuva tvoj API ključ na serveru
+  netlify.toml                        → podešavanje koje ih povezuje
+
+───────────────────────────────────────────────────────
+KORAK 1 — Nalog i postavljanje sajta
+───────────────────────────────────────────────────────
+1. Idi na  https://app.netlify.com  i napravi besplatan nalog.
+2. Kad se uloguješ, klikni "Add new site" → "Deploy manually"
+   (ili idi direktno na  https://app.netlify.com/drop ).
+3. Prevuci CEO ovaj folder (netlify-paket) na tu stranicu.
+   VAŽNO: prevlači se ceo folder, ne pojedinačni fajlovi,
+   da bi funkcija i podešavanja stigli zajedno sa igrom.
+4. Sačekaj par sekundi — dobićeš link tipa:
+   https://nesto-nasumicno.netlify.app
+
+───────────────────────────────────────────────────────
+KORAK 2 — Ubaci API ključ (jednokratno)
+───────────────────────────────────────────────────────
+1. U Netlify-u otvori svoj sajt → "Site configuration"
+   → "Environment variables" → "Add a variable".
+2. U polje "Key" upiši TAČNO:      ANTHROPIC_API_KEY
+3. U polje "Value" nalepi svoj ključ (sk-ant-...).
+4. Sačuvaj.
+5. BITNO: da bi ključ počeo da važi, ponovo objavi sajt:
+   "Deploys" → "Trigger deploy" → "Deploy site".
+
+───────────────────────────────────────────────────────
+KORAK 3 — Proba
+───────────────────────────────────────────────────────
+1. Otvori svoj link na telefonu.
+2. Ukucaj naslov neke lektire i klikni "Pokreni istragu".
+3. Ako se dosije otvori — gotovo je! Link možeš slati
+   bilo kome, ne treba im nikakav nalog.
+
+───────────────────────────────────────────────────────
+AKO NEŠTO NE RADI
+───────────────────────────────────────────────────────
+• "Dosije se nije otvorio" odmah po kliku:
+  najčešće ključ nije upisan ili sajt nije ponovo
+  objavljen posle upisa ključa (Korak 2, tačka 5).
+• Proveri i da na Anthropic nalogu imaš kredita
+  (platform.claude.com → Billing).
+• Ime sajta možeš promeniti u lepše:
+  "Site configuration" → "Change site name"
+  (npr. detektivska-agencija.netlify.app).
+
+Troškovi: Netlify je besplatan za ovo. Svako generisanje
+dosijea troši par centi tvog Anthropic kredita — $5 je
+dovoljno za više stotina knjiga.

@@ -1,0 +1,11 @@
+# Preusmerava poziv stranice (/api/generate-case) na Netlify funkciju.
+# Zahvaljujući ovome, index.html ne mora nikakve izmene.
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/generate-case"
+  to = "/.netlify/functions/generate-case"
+  status = 200
